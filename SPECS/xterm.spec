@@ -1,7 +1,7 @@
 Summary: Terminal emulator for the X Window System
 Name: xterm
 Version: 366
-Release: 9%{?dist}
+Release: 10%{?dist}
 URL: https://invisible-island.net/xterm
 License: MIT
 BuildRequires: make
@@ -17,6 +17,7 @@ Source1: ftp://ftp.invisible-island.net/xterm/16colors.txt
 Patch1: xterm-defaults.patch
 Patch2: xterm-desktop.patch
 Patch3: xterm-man-paths.patch
+Patch4: xterm-366-CVE-2022-45063.patch
 
 %bcond_with trace
 
@@ -40,6 +41,7 @@ indicate the current size of the window from which the command is run.
 %patch1 -p1 -b .defaults
 %patch2 -p1 -b .desk
 %patch3 -p1 -b .man-paths
+%patch4 -p1 -b .CVE-2022-45063
 
 for f in THANKS; do
 	iconv -f iso8859-1 -t utf8 -o ${f}{_,} &&
@@ -102,6 +104,10 @@ install -m644 -p xterm.appdata.xml $RPM_BUILD_ROOT%{_datadir}/appdata
 %{_mandir}/man1/resize.1*
 
 %changelog
+* Tue Apr 15 2025 Tomas Korbar <tkorbar@redhat.com> - 366-10
+- Fix CVE-2022-45063
+- Resolves: RHEL-87485
+
 * Fri Mar 17 2023 Tomas Korbar <tkorbar@redhat.com> - 366-9
 - Enable logging support
 - Resolves: rhbz#2179054
